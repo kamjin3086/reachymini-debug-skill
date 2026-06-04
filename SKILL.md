@@ -196,3 +196,22 @@ When reporting findings to users:
 - Provide 3-5 strongest log-based evidences
 - Distinguish confirmed facts vs assumptions
 - End with one immediate next action and one fallback action
+
+## Local App Development (Editable Install)
+
+When iterating on a forked or local sub-app (e.g. `reachy_mini_conversation_app`) — patching VAD thresholds, prompt text, error messages, log lines — install it with `pip install -e .` (editable / development mode) into the **same Python interpreter** the daemon launches. Any source edit you save in the clone is picked up live; no reinstall, and in most cases no daemon restart either.
+
+```bash
+git clone https://github.com/kamjin3086/reachy_mini_conversation_app.git
+cd reachy_mini_conversation_app
+pip install -e .
+# Edit a file, save it — the running app picks up the change on next call.
+```
+
+Why this matters during debug:
+
+- **Saves minutes per change** — a regular `pip install` of the same package will shadow the control-app's installed copy on next import, but it also forces a full reinstall each loop. `-e` is essentially free.
+- **Same Python env is required** — verify with `which python3` and confirm it matches Reachy Mini Control's "App Python path" in settings. If they differ, `-e` will install into the wrong environment and your edits will silently have no effect.
+- **Some changes still need a restart** — top-level imports, daemon hooks, anything loaded at app start. Plan edits in batches and restart once per batch.
+
+If you don't use `-e` you'll reinstall after every save — the slowest possible debug loop.

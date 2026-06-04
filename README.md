@@ -4,7 +4,7 @@ A standalone Copilot skill for troubleshooting and debugging Reachy Mini Control
 
 ## Contents
 
-- `SKILL.md`: Full troubleshooting workflow, commands, diagnostics, and escalation guidance.
+- `SKILL.md`: Full troubleshooting workflow, commands, diagnostics, escalation guidance, and a development tip for iterating on installed apps (`pip install -e .`).
 
 ## Scope
 
@@ -13,3 +13,4 @@ A standalone Copilot skill for troubleshooting and debugging Reachy Mini Control
 - Realtime conversation pipeline
 - Audio/media bottleneck diagnosis
 - Robot control disconnection triage
+- Local app iteration workflow (editable install)
